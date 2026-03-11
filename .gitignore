@@ -1,0 +1,8 @@
+build/
+*.o
+*.ptx
+*.cubin
+*.fatbin
+*.ii
+*.i
+*.d

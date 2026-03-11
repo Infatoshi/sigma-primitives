@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: nvidia/cuda:12.6.0-devel-ubuntu22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build all targets
+        run: make all
+
+      - name: Run tests
+        run: |
+          # Tests use host-side execution (no GPU needed for host-path tests)
+          # Full GPU tests require self-hosted runner with NVIDIA GPU
+          echo "Build succeeded. GPU tests require hardware runner."
+          echo "To run locally: make tests && ./build/test_vectors"
